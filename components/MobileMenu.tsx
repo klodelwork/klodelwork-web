@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  X, User, CreditCard, BarChart3, Megaphone, Zap, 
-  PlusCircle, Settings, HelpCircle, Home, ShoppingCart, Package, Network
+  X, Home, ShoppingCart, Package, Users, CreditCard, BarChart3,
+  Megaphone, Network, Zap, PlusCircle, Settings, HelpCircle,
+  Store, ChevronDown, Copy
 } from "lucide-react";
 import HelpModal from "./HelpModal";
 
@@ -24,7 +25,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     { name: "Accueil", icon: Home, href: "/" },
     { name: "Ventes", icon: ShoppingCart, href: "/sales" },
     { name: "Produits", icon: Package, href: "/products" },
-    { name: "Clients", icon: User, href: "/customers" },
+    { name: "Clients", icon: Users, href: "/customers" },
     { name: "Revenus", icon: CreditCard, href: "/revenues" },
     { name: "Analytiques", icon: BarChart3, href: "/analytics" },
     { name: "Marketing", icon: Megaphone, href: "/marketing" },
@@ -35,58 +36,92 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex md:hidden">
-      {/* Fond sombre */}
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose}></div>
-      
-      {/* Tiroir latéral (Slide in from left) */}
-      <div className="relative w-[80%] max-w-sm h-full bg-white flex flex-col shadow-2xl animate-in slide-in-from-left duration-200">
+    <>
+      {/* Menu plein écran (uniquement sur mobile) */}
+      <div className="fixed inset-0 z-50 bg-white flex flex-col md:hidden">
         
-        {/* En-tête du menu */}
-        <div className="h-16 flex items-center justify-between px-4 border-b border-gray-100">
-           <div className="flex items-center gap-2 font-bold text-lg text-slate-900">
-             <div className="w-6 h-6 bg-black rounded flex items-center justify-center text-white text-xs">K</div>
-             KlodelWork
-           </div>
-           <button onClick={onClose} className="p-2 text-gray-500 hover:bg-gray-100 rounded-full transition-colors">
-             <X size={20} />
-           </button>
+        {/* =========================================
+            EN-TÊTE DU MENU
+        ========================================= */}
+        <div className="flex items-center justify-between p-4 border-b border-gray-100">
+          {/* Logo */}
+          <Link href="/" onClick={onClose} className="flex items-center gap-1.5 text-lg font-bold text-slate-900">
+            {/* J'utilise une icône K pour faire comme le logo Chariow */}
+            <span className="text-[#FFC107]">K</span>lodelWork
+          </Link>
+
+          {/* Sélecteur de boutique & Bouton Fermer */}
+          <div className="flex items-center gap-2">
+            <button className="flex items-center gap-2 px-2.5 py-1.5 border border-gray-200 rounded-lg text-xs font-medium text-slate-700">
+              <div className="w-4 h-4 bg-black rounded flex items-center justify-center">
+                <Store size={10} className="text-white" />
+              </div>
+              FomaDev
+              <ChevronDown size={14} className="text-gray-400" />
+            </button>
+
+            <button 
+              onClick={onClose} 
+              className="p-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-slate-600 transition-colors"
+            >
+              <X size={18} />
+            </button>
+          </div>
         </div>
-        
-        {/* Liste des liens */}
-        <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+
+        {/* =========================================
+            LISTE DES LIENS (Défilante)
+        ========================================= */}
+        <div className="flex-1 overflow-y-auto px-3 py-2">
           {menuItems.map((item) => {
             const isActive = pathname === item.href;
             return (
               <Link 
                 key={item.name} 
                 href={item.href} 
-                onClick={onClose} // Ferme le menu quand on clique sur un lien
-                className={`flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-colors ${
-                  isActive ? "bg-gray-100 text-slate-900" : "text-slate-600 hover:bg-gray-50"
+                onClick={onClose}
+                className={`flex items-center gap-4 px-3 py-3 my-0.5 rounded-xl text-sm font-medium transition-colors ${
+                  isActive 
+                    ? "bg-gray-100 text-slate-900 border border-gray-200" 
+                    : "text-slate-600 hover:bg-gray-50"
                 }`}
               >
-                <item.icon size={18} className={isActive ? "text-slate-900" : "text-gray-400"} />
+                <item.icon size={18} className={isActive ? "text-slate-700" : "text-gray-400"} />
                 {item.name}
               </Link>
             );
           })}
-          
-          {/* Bouton Centre d'aide intégré au menu */}
-          <div className="pt-4 mt-4 border-t border-gray-100">
-             <button 
-               onClick={() => setIsHelpOpen(true)} 
-               className="w-full flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium text-slate-600 hover:bg-gray-50"
-             >
-               <HelpCircle size={18} className="text-gray-400" />
-               Centre d'aide
-             </button>
-          </div>
+
+          {/* Ligne de séparation */}
+          <div className="my-3 border-t border-gray-100"></div>
+
+          {/* Centre d'aide */}
+          <button 
+            onClick={() => setIsHelpOpen(true)} 
+            className="w-full flex items-center gap-4 px-3 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-gray-50 transition-colors"
+          >
+            <HelpCircle size={18} className="text-gray-400" />
+            Centre d'aide
+          </button>
         </div>
+
+        {/* =========================================
+            BOUTON BAS DE PAGE
+        ========================================= */}
+        <div className="p-4 border-t border-gray-100">
+          <button className="w-full flex items-center justify-between bg-gray-100 hover:bg-gray-200 px-4 py-3 rounded-xl transition-colors">
+            <div className="flex items-center gap-3 text-sm font-medium text-slate-700">
+              <Store size={18} className="text-slate-500" />
+              Visiter ma boutique
+            </div>
+            <Copy size={16} className="text-slate-500" />
+          </button>
+        </div>
+
       </div>
-      
-      {/* On affiche le popup d'aide par dessus le menu mobile */}
+
+      {/* Modal d'aide (s'affiche par dessus) */}
       <HelpModal isOpen={isHelpOpen} onClose={() => setIsHelpOpen(false)} />
-    </div>
+    </>
   );
 }
