@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronLeft, X, Zap, PlusCircle, Network, Package, CreditCard, ShoppingCart, Users, Video, Lightbulb, MessageCircle } from "lucide-react";
+import Link from "next/link";
 
 export default function DashboardHome() {
   const [showBanner, setShowBanner] = useState(true);
@@ -41,9 +42,9 @@ export default function DashboardHome() {
         <button className="flex items-center gap-2 bg-white border border-gray-200 px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:border-slate-300 whitespace-nowrap shadow-sm">
           <Zap size={16} className="text-purple-500" /> Demander à Intellia
         </button>
-        <button className="flex items-center gap-2 bg-white border border-gray-200 px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:border-slate-300 whitespace-nowrap shadow-sm">
+        <Link href="/products/create" className="flex items-center gap-2 bg-white border border-gray-200 px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:border-slate-300 whitespace-nowrap shadow-sm">
           <PlusCircle size={16} className="text-slate-500" /> Ajouter un produit
-        </button>
+        </Link>
         <button className="flex items-center gap-2 bg-white border border-gray-200 px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:border-slate-300 whitespace-nowrap shadow-sm">
           <Network size={16} className="text-slate-500" /> Créer un workflow
         </button>

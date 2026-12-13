@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Search, SlidersHorizontal, Plus, MoreVertical, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
 
 // Données fictives pour simuler la base de données
 const mockProducts = [
@@ -47,9 +48,9 @@ export default function ProductsPage() {
         </div>
 
         {/* Bouton Ajouter un produit */}
-        <button className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#FFC107] hover:bg-[#e0a800] text-black px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors shadow-sm">
+        <Link href="/products/create" className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#FFC107] hover:bg-[#e0a800] text-black px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors shadow-sm">
           <Plus size={18} /> Ajouter un produit
-        </button>
+        </Link>
       </div>
 
       {/* Onglets de filtrage */}
