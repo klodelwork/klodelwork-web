@@ -27,7 +27,7 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f9fafb] flex font-sans">
+    <div className="min-h-screen bg-[#f9fafb] flex font-sans overflow-x-hidden">
       
       {/* =========================================
           SIDEBAR (Visible uniquement sur PC)
@@ -94,7 +94,7 @@ export default function Dashboard() {
       {/* =========================================
           CONTENU PRINCIPAL
       ========================================= */}
-      <div className="flex-1 md:ml-64 flex flex-col min-h-screen pb-16 md:pb-0">
+      <div className="flex-1 md:ml-64 flex flex-col min-h-screen pb-20 md:pb-0">
         
         {/* Barre du haut (Header) */}
         <header className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 md:px-6 sticky top-0 z-10">
@@ -123,12 +123,12 @@ export default function Dashboard() {
         </header>
 
         {/* Zone de contenu défilante */}
-        <main className="flex-1 p-4 md:p-8 max-w-6xl mx-auto w-full">
+        <main className="flex-1 p-4 md:p-8 max-w-6xl mx-auto w-full pb-10">
           
           {/* Bannière Jaune (Installation) */}
           {showBanner && (
             <div className="bg-[#FFC107] rounded-xl p-5 md:p-6 mb-8 relative flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
-              <div className="pr-6">
+              <div className="pr-10 md:pr-6">
                 <h2 className="text-lg md:text-xl font-bold text-black mb-1">Installez l'application KlodelWork</h2>
                 <p className="text-black/80 text-sm max-w-xl">
                   Suivez vos ventes et gérez votre boutique où que vous soyez. Disponible sur Android et sur iOS, en quelques secondes.
@@ -141,7 +141,7 @@ export default function Dashboard() {
               </div>
               <button 
                 onClick={() => setShowBanner(false)}
-                className="absolute top-4 right-4 text-black/50 hover:text-black"
+                className="absolute top-4 right-4 text-black/50 hover:text-black p-1"
               >
                 <X size={18} />
               </button>
@@ -212,7 +212,7 @@ export default function Dashboard() {
           </div>
 
           {/* =========================================
-              NOUVELLE SECTION : COMMUNAUTÉ
+              SECTION : COMMUNAUTÉ
           ========================================= */}
           <div className="mb-10">
             <div className="mb-4">
@@ -265,24 +265,24 @@ export default function Dashboard() {
       {/* =========================================
           BOTTOM NAV (Visible uniquement sur Mobile)
       ========================================= */}
-      <nav className="md:hidden fixed bottom-0 w-full bg-white border-t border-gray-200 flex justify-around items-center h-16 z-30 pb-safe">
-        <Link href="#" className="flex flex-col items-center justify-center w-full h-full text-[#d4a017]">
+      <nav className="md:hidden fixed bottom-0 w-full bg-white border-t border-gray-200 flex justify-around items-center pt-2 pb-[env(safe-area-inset-bottom)] z-30">
+        <Link href="#" className="flex flex-col items-center justify-center w-full h-full text-[#d4a017] pb-1">
           <Home size={20} className="mb-1" />
           <span className="text-[10px] font-medium">Accueil</span>
         </Link>
-        <Link href="#" className="flex flex-col items-center justify-center w-full h-full text-gray-500">
+        <Link href="#" className="flex flex-col items-center justify-center w-full h-full text-gray-500 pb-1">
           <Package size={20} className="mb-1" />
           <span className="text-[10px] font-medium">Produits</span>
         </Link>
-        <Link href="#" className="flex flex-col items-center justify-center w-full h-full text-gray-500">
+        <Link href="#" className="flex flex-col items-center justify-center w-full h-full text-gray-500 pb-1">
           <ShoppingCart size={20} className="mb-1" />
           <span className="text-[10px] font-medium">Ventes</span>
         </Link>
-        <Link href="#" className="flex flex-col items-center justify-center w-full h-full text-gray-500">
+        <Link href="#" className="flex flex-col items-center justify-center w-full h-full text-gray-500 pb-1">
           <Network size={20} className="mb-1" />
           <span className="text-[10px] font-medium">Affilié</span>
         </Link>
-        <button className="flex flex-col items-center justify-center w-full h-full text-gray-500">
+        <button className="flex flex-col items-center justify-center w-full h-full text-gray-500 pb-1">
           <LayoutGrid size={20} className="mb-1" />
           <span className="text-[10px] font-medium">Menu</span>
         </button>
