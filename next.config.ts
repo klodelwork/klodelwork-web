@@ -1,15 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export", // <-- INDISPENSABLE POUR CLOUDFLARE
+  output: "export", // Pour Cloudflare
   images: {
-    unoptimized: true, // <-- INDISPENSABLE pour que les images s'affichent
+    unoptimized: true, // Obligatoire pour l'export statique
   },
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // J'ai supprimé cacheComponents et partialPrefetching qui bloquent le build
   turbopack: {
     rules: {
       "*.css": {
