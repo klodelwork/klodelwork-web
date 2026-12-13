@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "export", // <-- INDISPENSABLE POUR CLOUDFLARE
+  images: {
+    unoptimized: true, // <-- INDISPENSABLE pour que les images s'affichent
+  },
   experimental: {
     agentFeedback: true,
   },
