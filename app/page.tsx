@@ -221,10 +221,10 @@ export default function Dashboard() {
             </div>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-              {/* Carte 1 : Youtube */}
+              {/* Carte 1 : Video (Youtube) */}
               <div className="bg-[#f9fafb] border border-gray-100 p-6 rounded-2xl flex flex-col items-center text-center hover:bg-gray-50 transition-colors cursor-pointer">
                 <div className="w-10 h-10 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center mb-4">
-                  <Youtube size={20} />
+                  <Video size={20} />
                 </div>
                 <h4 className="font-bold text-slate-900 text-sm mb-2">Rejoignez-nous sur Youtube</h4>
                 <p className="text-xs text-slate-500 leading-relaxed">Découvrez des vidéos pratiques pour apprendre à utiliser KlodelWork</p>
