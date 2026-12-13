@@ -6,7 +6,7 @@ import {
   Home, ShoppingCart, Package, Users, CreditCard, BarChart3,
   Megaphone, Network, Zap, PlusCircle, Settings, HelpCircle,
   ChevronLeft, Search, Sun, Plus, LayoutGrid, User, X,
-  Youtube, Lightbulb, MessageCircle
+  Video, Lightbulb, MessageCircle
 } from "lucide-react";
 
 export default function Dashboard() {
