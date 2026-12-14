@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { 
   ArrowRight, 
   BadgePercent, 
@@ -20,6 +21,7 @@ export default function MarketingPage() {
       bgColor: "bg-yellow-100",
       textColor: "text-yellow-600",
       isNew: false,
+      href: "/marketing/discounts",
     },
     {
       title: "Popups",
