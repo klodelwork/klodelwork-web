@@ -21,7 +21,7 @@ export default function MarketingPage() {
       bgColor: "bg-yellow-100",
       textColor: "text-yellow-600",
       isNew: false,
-      href: "/marketing/discounts", // <-- Ajout du lien ici
+      href: "/marketing/discounts",
     },
     {
       title: "Popups",
@@ -30,7 +30,7 @@ export default function MarketingPage() {
       bgColor: "bg-cyan-100",
       textColor: "text-cyan-600",
       isNew: false,
-      href: "#",
+      href: "/marketing/popups",
     },
     {
       title: "Makeups",
@@ -39,7 +39,7 @@ export default function MarketingPage() {
       bgColor: "bg-purple-100",
       textColor: "text-purple-600",
       isNew: true,
-      href: "#",
+      href: "/marketing/makeups",
     },
     {
       title: "Snap",
@@ -48,7 +48,7 @@ export default function MarketingPage() {
       bgColor: "bg-indigo-100",
       textColor: "text-indigo-600",
       isNew: true,
-      href: "#",
+      href: "/marketing/snap",
     },
     {
       title: "Proof",
@@ -57,7 +57,7 @@ export default function MarketingPage() {
       bgColor: "bg-teal-100",
       textColor: "text-teal-600",
       isNew: true,
-      href: "#",
+      href: "/marketing/proof",
     },
     {
       title: "Bannières",
@@ -66,7 +66,7 @@ export default function MarketingPage() {
       bgColor: "bg-green-100",
       textColor: "text-green-600",
       isNew: false,
-      href: "#",
+      href: "/marketing/banners",
     },
     {
       title: "Campagnes",
@@ -75,7 +75,7 @@ export default function MarketingPage() {
       bgColor: "bg-blue-100",
       textColor: "text-blue-600",
       isNew: false,
-      href: "#",
+      href: "/marketing/campaigns",
     }
   ];
 
