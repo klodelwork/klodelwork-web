@@ -12,7 +12,7 @@ import {
 
 export default function MarketingPage() {
   
-  // Liste des outils marketing
+  // Liste des outils marketing avec leurs liens (href)
   const marketingTools = [
     {
       title: "Réductions",
@@ -21,7 +21,7 @@ export default function MarketingPage() {
       bgColor: "bg-yellow-100",
       textColor: "text-yellow-600",
       isNew: false,
-      href: "/marketing/discounts",
+      href: "/marketing/discounts", // <-- Ajout du lien ici
     },
     {
       title: "Popups",
@@ -30,6 +30,7 @@ export default function MarketingPage() {
       bgColor: "bg-cyan-100",
       textColor: "text-cyan-600",
       isNew: false,
+      href: "#",
     },
     {
       title: "Makeups",
@@ -38,6 +39,7 @@ export default function MarketingPage() {
       bgColor: "bg-purple-100",
       textColor: "text-purple-600",
       isNew: true,
+      href: "#",
     },
     {
       title: "Snap",
@@ -46,6 +48,7 @@ export default function MarketingPage() {
       bgColor: "bg-indigo-100",
       textColor: "text-indigo-600",
       isNew: true,
+      href: "#",
     },
     {
       title: "Proof",
@@ -54,6 +57,7 @@ export default function MarketingPage() {
       bgColor: "bg-teal-100",
       textColor: "text-teal-600",
       isNew: true,
+      href: "#",
     },
     {
       title: "Bannières",
@@ -62,6 +66,7 @@ export default function MarketingPage() {
       bgColor: "bg-green-100",
       textColor: "text-green-600",
       isNew: false,
+      href: "#",
     },
     {
       title: "Campagnes",
@@ -70,13 +75,12 @@ export default function MarketingPage() {
       bgColor: "bg-blue-100",
       textColor: "text-blue-600",
       isNew: false,
+      href: "#",
     }
   ];
 
   return (
     <div className="w-full max-w-5xl mx-auto">
-      
-      {/* En-tête de la page */}
       <div className="mb-8">
         <h1 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 mb-2">
           Marketing
@@ -86,22 +90,20 @@ export default function MarketingPage() {
         </p>
       </div>
 
-      {/* Grille des outils */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {marketingTools.map((tool) => {
           const Icon = tool.icon;
           return (
-            <div 
+            <Link 
+              href={tool.href}
               key={tool.title}
               className="group bg-[#f9fafb] hover:bg-gray-100 border border-gray-100 rounded-2xl p-5 flex items-start gap-4 cursor-pointer transition-all relative"
             >
               
-              {/* Icône de gauche */}
               <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${tool.bgColor} ${tool.textColor}`}>
                 <Icon size={20} />
               </div>
 
-              {/* Texte central */}
               <div className="flex-1 pr-6">
                 <h3 className="font-bold text-slate-900 text-sm mb-1 flex items-center gap-2">
                   {tool.title}
@@ -111,23 +113,20 @@ export default function MarketingPage() {
                 </p>
               </div>
 
-              {/* Flèche à droite */}
               <div className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 group-hover:text-slate-700 transition-colors">
                 <ArrowRight size={18} />
               </div>
 
-              {/* Badge "Nouveau" */}
               {tool.isNew && (
                 <div className="absolute top-4 right-4 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
                   Nouveau
                 </div>
               )}
               
-            </div>
+            </Link>
           );
         })}
       </div>
-
     </div>
   );
 }
