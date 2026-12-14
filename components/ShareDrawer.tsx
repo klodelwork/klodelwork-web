@@ -1,6 +1,6 @@
 "use client";
 
-import { X, Copy, MessageCircle, Send, Facebook, Twitter, Mail, ArrowRight } from "lucide-react";
+import { X, Copy, MessageCircle, Send, Globe, Hash, Mail, ArrowRight } from "lucide-react";
 import { useState } from "react";
 
 interface ShareDrawerProps {
@@ -23,8 +23,8 @@ export default function ShareDrawer({ isOpen, onClose }: ShareDrawerProps) {
   const shareOptions = [
     { name: "Partager sur Whatsapp", icon: MessageCircle, color: "text-green-500" },
     { name: "Partager sur Telegram", icon: Send, color: "text-blue-400" },
-    { name: "Partager sur Facebook", icon: Facebook, color: "text-blue-600" },
-    { name: "Partager sur X", icon: Twitter, color: "text-black" },
+    { name: "Partager sur Facebook", icon: Globe, color: "text-blue-600" }, // Remplacé par Globe
+    { name: "Partager sur X", icon: Hash, color: "text-black" }, // Remplacé par Hash
     { name: "Partager par email", icon: Mail, color: "text-gray-700" },
   ];
 
