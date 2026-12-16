@@ -3,74 +3,151 @@ import type { CategoryId } from "./categories";
 export interface Ebook {
   id: string;
   title: string;
+  subtitle?: string;
   author: string;
+  authorRole?: string;
+  verified?: boolean;
   category: CategoryId;
+  tags?: string[];
   price: number;
   rating: number;
+  reviewsCount?: number;
+  readersCount?: string;
+  likes?: string;
+  comments?: number;
   cover: string;
   description: string;
-  sales: number;
+  format?: string;
+  size?: string;
+  language?: string;
+  excerpt?: string;
 }
 
 export const ebooks: Ebook[] = [
   {
-    id: "1", title: "Cuisine Africaine Moderne", author: "Chef Amara",
-    category: "cuisine", price: 12000, rating: 4.8, sales: 214,
-    cover: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&auto=format&fit=crop&q=60",
-    description: "Redécouvrez les saveurs d'Afrique avec 60 recettes modernes et accessibles.",
+    id: "1",
+    title: "20 recettes de burgers américains",
+    author: "Élise M. Tumba",
+    authorRole: "Auteur • La Plume Dorée",
+    verified: true,
+    category: "cuisine",
+    tags: ["Cuisine", "Recettes rapides"],
+    price: 5000,
+    rating: 4.8,
+    reviewsCount: 4200,
+    readersCount: "12 000+",
+    likes: "4,2 K",
+    comments: 268,
+    cover: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop&q=60",
+    description: "Des recettes simples et délicieuses pour tous les gourmands.",
+    format: "E-book (PDF)",
+    size: "2.5 Mo",
+    language: "Français",
+    excerpt: "Découvrez les secrets d'un burger parfait, de la sauce maison au pain brioché doré."
   },
   {
-    id: "2", title: "Maîtriser le Design UI/UX en 30 jours", author: "Yannick K.",
-    category: "formation", price: 35000, rating: 4.9, sales: 158,
-    cover: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=60",
-    description: "De zéro à designer produit : méthodologie, outils et études de cas.",
-  },
-  {
-    id: "3", title: "La Maison des Murmures", author: "Sandra M.",
-    category: "horreur", price: 6000, rating: 4.6, sales: 97,
-    cover: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&auto=format&fit=crop&q=60",
-    description: "Un thriller psychologique troublant, à ne pas lire seul la nuit.",
-  },
-  {
-    id: "4", title: "Le Royaume des Cendres", author: "Anselme D.",
-    category: "fantasy", price: 8000, rating: 4.7, sales: 132,
-    cover: "https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=600&auto=format&fit=crop&q=60",
-    description: "Une épopée fantastique où un royaume renaît de ses cendres.",
-  },
-  {
-    id: "5", title: "Lancer son Business Digital en Afrique", author: "Kofi A.",
-    category: "business", price: 28000, rating: 4.9, sales: 301,
+    id: "2",
+    title: "Développez vos compétences",
+    subtitle: "Apprendre. Progresser. Réussir.",
+    author: "Maxwell K.",
+    authorRole: "Formateur Expert",
+    verified: true,
+    category: "formation",
+    tags: ["Formation", "Carrière"],
+    price: 10000,
+    rating: 4.7,
+    reviewsCount: 3800,
+    readersCount: "15 000+",
+    likes: "3,8 K",
+    comments: 412,
     cover: "https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=600&auto=format&fit=crop&q=60",
-    description: "Le guide pratique pour créer, financer et développer un business digital sur le continent.",
+    description: "Acquérez de nouvelles compétences pour booster votre carrière.",
+    format: "E-book (PDF)",
+    size: "3.1 Mo",
+    language: "Français",
+    excerpt: "Chapitre 1 : Identifier ses forces et construire un plan de progression clair."
   },
   {
-    id: "6", title: "Trouver sa Voie : Guide de Vie", author: "Léa T.",
-    category: "coaching", price: 15000, rating: 4.7, sales: 88,
-    cover: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&auto=format&fit=crop&q=60",
-    description: "Un accompagnement pas à pas pour clarifier vos objectifs et retrouver confiance.",
+    id: "3",
+    title: "Les secrets de l'ombre",
+    author: "Élise M. Tumba",
+    authorRole: "Romancière",
+    verified: true,
+    category: "horreur",
+    tags: ["Roman", "Mystère"],
+    price: 6000,
+    rating: 4.6,
+    reviewsCount: 2900,
+    readersCount: "8 500+",
+    likes: "2,9 K",
+    comments: 187,
+    cover: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&auto=format&fit=crop&q=60",
+    description: "Un roman captivant plein de mystère et d'émotions.",
+    format: "E-book (PDF)",
+    size: "1.8 Mo",
+    language: "Français",
+    excerpt: "La nuit tombait sur la ville quand la première silhouette apparut sous le lampadaire."
   },
   {
-    id: "7", title: "L'Art de la Discipline", author: "Jonas B.",
-    category: "developpement", price: 10000, rating: 4.8, sales: 245,
-    cover: "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=600&auto=format&fit=crop&q=60",
-    description: "Comment construire des habitudes solides et tenir vos engagements.",
+    id: "4",
+    title: "Devenir Entrepreneur",
+    subtitle: "Passer de l'idée au succès",
+    author: "David Mukendi",
+    authorRole: "Entrepreneur",
+    verified: true,
+    category: "business",
+    tags: ["Business", "Développement personnel", "Réussite"],
+    price: 5000,
+    rating: 4.8,
+    reviewsCount: 12432,
+    readersCount: "120 000+",
+    likes: "5,1 K",
+    comments: 320,
+    cover: "https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=600&auto=format&fit=crop&q=60",
+    description: "Un guide pratique et inspirant pour apprendre à entreprendre, à développer vos compétences et à bâtir une source de revenus durable. Ce livre vous donne les clés du succès, pas à pas.",
+    format: "E-book (PDF)",
+    size: "2.5 Mo",
+    language: "Français",
+    excerpt: "Tout commence par une idée, mais c'est l'exécution qui transforme une idée en entreprise."
   },
   {
-    id: "8", title: "Les Larmes de Kinshasa", author: "Bemba N.",
-    category: "roman", price: 9000, rating: 4.5, sales: 61,
-    cover: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600&auto=format&fit=crop&q=60",
-    description: "Un roman poignant qui traverse les nuits et les espoirs d'une ville.",
-  },
-  {
-    id: "9", title: "Next.js & NestJS : le Guide Complet", author: "FomaDev",
-    category: "formation", price: 40000, rating: 5.0, sales: 412,
-    cover: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&auto=format&fit=crop&q=60",
-    description: "Construisez des applications web modernes, du front au backend, avec des projets réels.",
-  },
-  {
-    id: "10", title: "100 Recettes Congolaises Rapides", author: "Mama Nzuzi",
-    category: "cuisine", price: 7500, rating: 4.6, sales: 176,
+    id: "5",
+    title: "Recettes Simples",
+    author: "Marie Tshibanda",
+    authorRole: "Cheffe cuisinière",
+    verified: true,
+    category: "cuisine",
+    tags: ["Cuisine", "Famille"],
+    price: 5000,
+    rating: 4.7,
+    reviewsCount: 8000,
+    readersCount: "20 000+",
+    likes: "3,2 K",
+    comments: 150,
     cover: "https://images.unsplash.com/photo-1547592180-85f173990554?w=600&auto=format&fit=crop&q=60",
-    description: "Le meilleur de la cuisine congolaise expliqué simplement, pour tous les jours.",
+    description: "Des plats savoureux et faciles à préparer pour toute la famille.",
+    format: "E-book (PDF)",
+    size: "2.2 Mo",
+    language: "Français"
   },
+  {
+    id: "6",
+    title: "Réussir dans la Vie",
+    author: "Joseph Kalombo",
+    authorRole: "Coach de vie",
+    verified: true,
+    category: "developpement",
+    tags: ["Développement personnel", "Mindset"],
+    price: 5000,
+    rating: 4.9,
+    reviewsCount: 15000,
+    readersCount: "30 000+",
+    likes: "4,9 K",
+    comments: 210,
+    cover: "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?w=600&auto=format&fit=crop&q=60",
+    description: "Les clés mentales et pratiques pour atteindre vos objectifs.",
+    format: "E-book (PDF)",
+    size: "1.9 Mo",
+    language: "Français"
+  }
 ];

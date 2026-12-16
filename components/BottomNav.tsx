@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, ShoppingCart, Network, LayoutGrid, Library as LibraryIcon } from "lucide-react";
+import { Home, ShoppingCart, Network, LayoutGrid, BookOpen, PenLine, User } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 
 export default function BottomNav() {
@@ -11,10 +11,11 @@ export default function BottomNav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const menuItems = [
-    { name: "Librairie", icon: LibraryIcon, href: "/library" },
-    { name: "Studio", icon: Home, href: "/studio" },
-    { name: "Ventes", icon: ShoppingCart, href: "/sales" },
-    { name: "Affilié", icon: Network, href: "/affiliation" },
+    { name: "Accueil", icon: Home, href: "/library" },
+    { name: "Librairies", icon: BookOpen, href: "/products" },
+    { name: "Parrainage", icon: Network, href: "/affiliation" },
+    { name: "Rédaction", icon: PenLine, href: "/products/create" },
+    { name: "Profil", icon: User, href: "/studio" },
   ];
 
   const isActive = (href: string) =>
@@ -28,22 +29,13 @@ export default function BottomNav() {
             key={item.name}
             href={item.href}
             className={`flex flex-col items-center justify-center w-full h-full pb-1 ${
-              isActive(item.href) ? "text-[#d4a017]" : "text-gray-500"
+              isActive(item.href) ? "text-[#5A2C86]" : "text-gray-500"
             }`}
           >
             <item.icon size={20} className="mb-1" />
             <span className="text-[10px] font-medium">{item.name}</span>
           </Link>
         ))}
-        <button
-          onClick={() => setIsMenuOpen(true)}
-          className={`flex flex-col items-center justify-center w-full h-full pb-1 ${
-            isMenuOpen ? "text-[#d4a017]" : "text-gray-500"
-          }`}
-        >
-          <LayoutGrid size={20} className="mb-1" />
-          <span className="text-[10px] font-medium">Menu</span>
-        </button>
       </nav>
 
       <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
