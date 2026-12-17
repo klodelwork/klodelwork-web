@@ -52,7 +52,7 @@ export default function Sidebar({ isCollapsed, toggleSidebar }: SidebarProps) {
         >
           <Link href="/library" className="flex items-center gap-2">
             <img
-              src="/klodework-icon.jpeg"
+              src="/klodework-icon.png"
               alt="KlodeWork"
               className="w-8 h-8 object-contain shrink-0"
             />
