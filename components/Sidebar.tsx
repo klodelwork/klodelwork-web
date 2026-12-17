@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Home, ShoppingCart, Package, Users, CreditCard, BarChart3,
+  Home, ShoppingCart, Package, Users, User, CreditCard, BarChart3,
   Megaphone, Network, Zap, PlusCircle, Settings, HelpCircle,
   ChevronLeft, ChevronRight, Library as LibraryIcon,
 } from "lucide-react";
