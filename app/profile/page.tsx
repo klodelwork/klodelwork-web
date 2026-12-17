@@ -25,7 +25,7 @@ export default function ProfilePage() {
           <div className="w-9 h-9 rounded-full bg-[#5A2C86] flex items-center justify-center text-white font-bold text-sm">K</div>
           <div className="leading-tight">
             <div className="font-serif font-bold text-slate-900 text-lg">Klodel Work</div>
-            <div className="text-[10px] text-slate-400">Lire • Apprendre • Réussir</div>
+            <div className="text-[10px] text-slate-400">Créer • Vendre • Acheter</div>
           </div>
         </Link>
         <div className="flex items-center gap-2">
