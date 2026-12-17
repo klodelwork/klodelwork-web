@@ -22,6 +22,7 @@ export default function Sidebar({ isCollapsed, toggleSidebar }: SidebarProps) {
   const desktopMenu = [
     { name: "Librairie", icon: LibraryIcon, href: "/library" },
     { name: "Studio", icon: Home, href: "/studio" },
+    { name: "Profil", icon: User, href: "/profile" },
     { name: "Ventes", icon: ShoppingCart, href: "/sales" },
     { name: "Produits", icon: Package, href: "/products" },
     { name: "Clients", icon: Users, href: "/customers" },

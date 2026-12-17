@@ -12,7 +12,7 @@ export default function BottomNav() {
     { name: "Librairies", icon: BookOpen, href: "/library" },
     { name: "Parrainage", icon: Network, href: "/affiliation" },
     { name: "Rédaction", icon: PenLine, href: "/products/create" },
-    { name: "Profil", icon: User, href: "/settings" },
+    { name: "Profil", icon: User, href: "/profile" },
   ];
 
   const isActive = (href: string) =>
